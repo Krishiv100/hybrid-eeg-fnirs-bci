@@ -1,4 +1,4 @@
-# Hybrid EEG-fNIRS BCI — code upgrade pack
+# Hybrid EEG-fNIRS BCI 
 
 This folder contains replacement/new files for the repository:
 

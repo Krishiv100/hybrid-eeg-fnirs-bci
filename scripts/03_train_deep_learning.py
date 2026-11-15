@@ -49,6 +49,6 @@ def run_deep_benchmark(subjects_list, task_type='ma'):
 
 
 if __name__ == "__main__":
-    test_subjects = SUBJECTS[:5]
+    test_subjects = SUBJECTS
     run_deep_benchmark(test_subjects, task_type='ma')
     run_deep_benchmark(test_subjects, task_type='mi')

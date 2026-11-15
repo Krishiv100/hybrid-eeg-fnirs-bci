@@ -1,0 +1,9 @@
+# Install from the repository root. The API imports the real preprocessing pipeline.
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4
+mne>=1.7
+mne-bids>=0.16
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7

@@ -1,0 +1,12 @@
+# Tested as a single environment on a modern CPython installation.
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4
+mne>=1.7
+mne-bids>=0.16
+matplotlib>=3.8
+torch>=2.3
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pytest>=8.0

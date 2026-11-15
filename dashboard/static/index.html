@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a1020" />
+  <title>NeuroFusion | EEG-fNIRS Research Studio</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand-lockup">
+        <div class="brand-mark"><span>n</span><i></i></div>
+        <div><div class="brand-name">neurofusion</div><div class="brand-caption">BCI RESEARCH STUDIO</div></div>
+      </div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">◫</span> Overview</button>
+        <button class="nav-item" data-view="experiments"><span class="nav-icon">◉</span> Experiments</button>
+        <button class="nav-item" data-view="signals"><span class="nav-icon">∿</span> Signal lab</button>
+        <button class="nav-item" data-view="models"><span class="nav-icon">⌘</span> Model insights</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="dataset-side-card">
+        <div class="side-card-top"><span class="pulse-dot" id="sidePulse"></span><span>DATA CONNECTION</span></div>
+        <div class="side-dataset-row"><span>EEG BIDS</span><b id="sideEeg">Checking</b></div>
+        <div class="side-dataset-row"><span>fNIRS MAT</span><b id="sideFnirs">Checking</b></div>
+        <div class="side-card-note" id="sideDataNote">Checking local dataset folders…</div>
+      </div>
+      <div class="sidebar-footer">LOCAL RESEARCH ENVIRONMENT <span>v1.0</span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><i>/</i><b id="breadcrumbCurrent">Overview</b></div>
+        <div class="topbar-right"><span class="local-chip"><span class="pulse-dot"></span> LOCAL INSTANCE</span><div class="avatar">BCI</div></div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <div class="eyebrow">MULTIMODAL BRAIN–COMPUTER INTERFACE</div>
+          <h1 id="pageTitle">Research overview<span>.</span></h1>
+          <p id="pageSubtitle">Monitor signal quality, compare modalities, and evaluate fusion models.</p>
+        </div>
+        <div class="heading-actions">
+          <button class="button button-quiet" id="refreshBtn">↻ Refresh</button>
+          <button class="button button-primary" id="demoBtn">View demo preview <span>↗</span></button>
+        </div>
+      </section>
+
+      <div class="source-banner source-none" id="sourceBanner">
+        <div class="source-banner-icon">i</div>
+        <div><b id="sourceTitle">No experiment results loaded</b><p id="sourceDescription">Run a benchmark using your local recordings, or load the clearly labelled synthetic preview.</p></div>
+        <span class="source-tag" id="sourceTag">AWAITING DATA</span>
+      </div>
+
+      <section class="view-panel active" id="view-overview">
+        <div class="section-row"><div><h2>Experiment snapshot</h2><p class="section-subtitle">The most recent saved benchmark for the selected task.</p></div><div class="inline-controls"><label for="taskSelect">TASK</label><select id="taskSelect"><option value="ma">Mental arithmetic</option><option value="mi">Motor imagery</option></select></div></div>
+
+        <div class="metric-grid">
+          <article class="metric-card metric-highlight"><div class="metric-label">HYBRID ACCURACY</div><div class="metric-value" id="kpiHybrid">—<small>%</small></div><div class="metric-foot"><span class="metric-dot cyan"></span><span id="kpiHybridSub">Waiting for results</span></div><div class="metric-decoration deco-wave">∿</div></article>
+          <article class="metric-card"><div class="metric-label">EEG-ONLY ACCURACY</div><div class="metric-value" id="kpiEeg">—<small>%</small></div><div class="metric-foot"><span class="status-mini">EEG</span><span id="kpiEegSub">Single modality</span></div></article>
+          <article class="metric-card"><div class="metric-label">fNIRS-ONLY ACCURACY</div><div class="metric-value" id="kpiFnirs">—<small>%</small></div><div class="metric-foot"><span class="status-mini orange">fNIRS</span><span id="kpiFnirsSub">Single modality</span></div></article>
+          <article class="metric-card"><div class="metric-label">SUBJECTS EVALUATED</div><div class="metric-value" id="kpiSubjects">—</div><div class="metric-foot"><span class="metric-dot green"></span><span id="kpiProtocol">No protocol loaded</span></div></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><h3>Modality comparison</h3><p>Mean accuracy across the evaluated participants</p></div><div class="select-wrap"><select id="modelSelect"><option value="Shrinkage_LDA">Shrinkage LDA</option><option value="SVM_RBF">SVM (RBF)</option><option value="Random_Forest">Random Forest</option></select></div></div>
+            <div class="chart-legend"><span><i class="legend-dot eeg"></i> EEG</span><span><i class="legend-dot fnirs"></i> fNIRS</span><span><i class="legend-dot hybrid"></i> Hybrid</span></div>
+            <canvas id="performanceChart" height="235" aria-label="Modality comparison bar chart"></canvas>
+            <div class="chart-footnote" id="chartFootnote">No results available. Load data to populate the chart.</div>
+          </article>
+          <article class="panel protocol-panel">
+            <div class="panel-heading"><div><h3>Evaluation protocol</h3><p>How the current scores were obtained</p></div><span class="panel-icon">⌁</span></div>
+            <div class="protocol-value" id="protocolName">Not available</div>
+            <div class="protocol-list"><div><span>Outer folds</span><b id="protocolFolds">—</b></div><div><span>Fusion strategy</span><b id="protocolFusion">—</b></div><div><span>Result source</span><b id="protocolSource">—</b></div></div>
+            <div class="protocol-note" id="protocolNote">Scores will appear here after an experiment is completed.</div>
+          </article>
+        </div>
+
+        <div class="content-grid bottom-grid">
+          <article class="panel table-panel"><div class="panel-heading"><div><h3>Participant results</h3><p>Per-subject model performance</p></div><span class="table-count" id="subjectCount">0 RECORDS</span></div><div class="table-scroll"><table><thead><tr><th>SUBJECT</th><th>TRIALS</th><th>EEG</th><th>fNIRS</th><th>HYBRID</th></tr></thead><tbody id="subjectTable"><tr><td colspan="5" class="empty-cell">No participant results loaded.</td></tr></tbody></table></div></article>
+          <article class="panel insight-panel"><div class="panel-heading"><div><h3>Research notes</h3><p>Interpretation reminders</p></div><span class="panel-icon">✳</span></div><div class="insight-item"><span class="insight-number">01</span><div><b>Generalisation matters</b><p>Within-subject random folds do not establish performance on unseen participants.</p></div></div><div class="insight-item"><span class="insight-number">02</span><div><b>Compare balanced metrics</b><p>Use balanced accuracy and macro-F1 alongside accuracy when classes are imbalanced.</p></div></div><div class="insight-item"><span class="insight-number">03</span><div><b>Keep the ablations</b><p>Report EEG-only, fNIRS-only, feature fusion, and gated fusion separately.</p></div></div></article>
+        </div>
+      </section>
+
+      <section class="view-panel" id="view-experiments">
+        <div class="section-row"><div><h2>Run an experiment</h2><p class="section-subtitle">Start a real benchmark on the datasets stored on this machine.</p></div><span class="source-tag source-tag-real">LOCAL DATA ONLY</span></div>
+        <div class="content-grid experiment-grid">
+          <article class="panel run-panel"><div class="panel-heading"><div><h3>Benchmark configuration</h3><p>Classical models · nested out-of-fold stacking</p></div><span class="panel-icon">⚙</span></div>
+            <form id="benchmarkForm">
+              <div class="form-field"><label for="runTask">TASK PARADIGM</label><select id="runTask"><option value="ma">Mental arithmetic (MA)</option><option value="mi">Motor imagery (MI)</option></select></div>
+              <div class="form-field"><label for="runSubjects">SUBJECT IDS <span>Comma-separated, 1–29</span></label><input id="runSubjects" type="text" value="1,2,3,4,5" autocomplete="off" /></div>
+              <div class="form-field"><label for="runFolds">OUTER CV FOLDS</label><select id="runFolds"><option>5</option><option>4</option><option>3</option><option>2</option></select></div>
+              <div class="form-hint"><b>Before you run:</b> ensure <code>nm000267_v1.0.3/</code> and <code>NIRS_01-29/</code> exist in the repository root. Raw recordings are never uploaded by this dashboard.</div>
+              <button type="submit" class="button button-primary run-button" id="runBtn">▶ Run benchmark</button>
+            </form>
+          </article>
+          <article class="panel job-panel"><div class="panel-heading"><div><h3>Execution status</h3><p>Local processing and evaluation</p></div><span class="job-state" id="jobState">IDLE</span></div>
+            <div class="job-empty" id="jobEmpty"><div class="job-symbol">⌁</div><b>Ready for a new run</b><p>Configure the paradigm and subjects, then start the benchmark. Progress will update here.</p></div>
+            <div class="job-progress hidden" id="jobProgress"><div class="job-progress-top"><b id="jobMessage">Starting…</b><span id="jobPercent">0%</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><div class="job-meta"><span id="jobStep">0 / 0 subjects</span><span id="jobElapsed">Live</span></div><pre class="job-error hidden" id="jobError"></pre></div>
+            <div class="job-result hidden" id="jobResult"><div class="success-mark">✓</div><b>Experiment completed</b><p id="jobResultText">Results saved.</p><button class="button button-quiet" id="viewResultBtn">View results ↗</button></div>
+          </article>
+        </div>
+        <article class="panel method-panel"><div class="panel-heading"><div><h3>What this benchmark evaluates</h3><p>Training and evaluation are separated at each outer fold.</p></div></div><div class="method-steps"><div><span>01</span><b>Preprocessing</b><p>EEG epochs and fNIRS HbO/HbR epochs are independently loaded and alignment-checked.</p></div><div><span>02</span><b>Feature extraction</b><p>Welch bandpower for EEG; multi-window mean and slope for fNIRS.</p></div><div><span>03</span><b>Nested fusion</b><p>Out-of-fold base probabilities train a logistic stacking model inside each outer fold.</p></div><div><span>04</span><b>Reporting</b><p>Accuracy, balanced accuracy, macro-F1, and confusion matrices are saved to JSON/CSV.</p></div></div></article>
+      </section>
+
+      <section class="view-panel" id="view-signals">
+        <div class="section-row"><div><h2>Signal lab</h2><p class="section-subtitle">Inspect the expected signal flow and quality checks.</p></div><span class="source-tag">PIPELINE VIEW</span></div>
+        <div class="content-grid signal-grid"><article class="panel signal-card"><div class="panel-heading"><div><h3>EEG processing chain</h3><p>High temporal resolution neural activity</p></div><span class="status-mini">EEG</span></div><div class="signal-flow"><div class="flow-node"><b>Raw EEG</b><span>30 channels (expected)</span></div><i>↓</i><div class="flow-node"><b>Reference + bandpass</b><span>CAR · 0.5–45 Hz</span></div><i>↓</i><div class="flow-node"><b>Epoching</b><span>0–10 s after cue</span></div><i>↓</i><div class="flow-node flow-node-accent"><b>Bandpower features</b><span>Theta · Alpha · Beta · Gamma</span></div></div></article>
+          <article class="panel signal-card"><div class="panel-heading"><div><h3>fNIRS processing chain</h3><p>Delayed haemodynamic response</p></div><span class="status-mini orange">fNIRS</span></div><div class="signal-flow"><div class="flow-node"><b>Optical intensity</b><span>72 channels (expected)</span></div><i>↓</i><div class="flow-node"><b>MBLL + filtering</b><span>HbO / HbR · 0.01–0.1 Hz</span></div><i>↓</i><div class="flow-node"><b>Baseline correction</b><span>2 s pre-stimulus baseline</span></div><i>↓</i><div class="flow-node flow-node-orange"><b>Response features</b><span>2–7 s · 7–12 s · 5–15 s</span></div></div></article></div>
+        <article class="panel qc-panel"><div class="panel-heading"><div><h3>Preprocessing safeguards</h3><p>Checks introduced in the upgraded pipeline</p></div></div><div class="qc-grid"><div><span class="qc-check">✓</span><b>Event labels validated</b><p>Unknown annotation labels no longer silently become class 1.</p></div><div><span class="qc-check">✓</span><b>Sampling rate checked</b><p>EEG is resampled to the configured frequency; filter limits are validated.</p></div><div><span class="qc-check">✓</span><b>fNIRS baseline checked</b><p>Missing baseline windows and incomplete trials raise explicit errors.</p></div><div><span class="qc-check">✓</span><b>Modality alignment</b><p>Trial labels, counts, and session ordering are compared before training.</p></div></div></article>
+      </section>
+
+      <section class="view-panel" id="view-models">
+        <div class="section-row"><div><h2>Model insights</h2><p class="section-subtitle">Compare baseline models and understand what fusion is adding.</p></div></div>
+        <div class="model-grid"><article class="panel model-card"><div class="model-top"><span class="model-symbol">L</span><span class="model-type">LINEAR BASELINE</span></div><h3>Shrinkage LDA</h3><p>Regularised linear discriminant analysis is a practical baseline for small BCI datasets.</p><div class="model-tags"><span>Low complexity</span><span>Interpretable baseline</span></div></article><article class="panel model-card"><div class="model-top"><span class="model-symbol violet">S</span><span class="model-type">KERNEL MODEL</span></div><h3>RBF SVM</h3><p>Captures nonlinear boundaries. Keep scaling and probability estimation inside training folds.</p><div class="model-tags"><span>Nonlinear</span><span>Needs tuning</span></div></article><article class="panel model-card"><div class="model-top"><span class="model-symbol orange">R</span><span class="model-type">ENSEMBLE BASELINE</span></div><h3>Random Forest</h3><p>Models nonlinear interactions and provides a useful comparison to linear and kernel models.</p><div class="model-tags"><span>Tree ensemble</span><span>Feature importance</span></div></article><article class="panel model-card model-card-featured"><div class="model-top"><span class="model-symbol cyan">↗</span><span class="model-type">YOUR PROPOSED MODEL</span></div><h3>GatedHybridBCINet</h3><p>Separate EEG and fNIRS encoders learn modality embeddings. A sigmoid gate creates an adaptive fused representation.</p><div class="model-tags"><span>Dual branch</span><span>Learned fusion</span><span>Early stopping recommended</span></div></article></div>
+        <article class="panel note-panel"><h3>Recommended ablation study</h3><p>To support the claim that your fusion method is useful, compare EEG-only, fNIRS-only, feature concatenation, probability-level fusion, and the learned gated fusion under identical train/test splits. Include the distribution of gate values across folds and participants, not just an average accuracy score.</p></article>
+      </section>
+
+      <footer class="main-footer"><span>NEUROFUSION RESEARCH STUDIO</span><span>Data stays on this machine · Not a clinical diagnostic device</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
